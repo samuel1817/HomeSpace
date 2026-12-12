@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d19">
+  <title>HomeSpace – Your private cloud</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, Arial, sans-serif;
+      background: #090d19;
+      color: #f5f7ff;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: min(100%, 520px);
+      text-align: center;
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #3978ff, #8955ed);
+      font-size: 34px;
+      font-weight: 800;
+      box-shadow: 0 12px 50px #3978ff35;
+    }
+
+    h1 {
+      font-size: 42px;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: #7297ff;
+    }
+
+    p {
+      color: #8995ad;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .status {
+      padding: 18px;
+      background: #141d30;
+      border: 1px solid #263653;
+      border-radius: 16px;
+      color: #a8c0ff;
+      font-size: 14px;
+    }
+
+    .status span {
+      color: #54d6a0;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">H</div>
+    <h1>Home<span>Space</span></h1>
+    <p>
+      Your private cloud workspace.<br>
+      Everything you need, all in one place.
+    </p>
+    <div class="status">
+      <span>●</span>
+      HomeSpace is being initialized.
+    </div>
+  </main>
+</body>
+</html>
