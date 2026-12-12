@@ -2,88 +2,408 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d19">
-  <title>HomeSpace – Your private cloud</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef2ff">
+<title>HomeSpace – Your private cloud</title>
 
-    body {
-      min-height: 100vh;
-      font-family: Inter, Arial, sans-serif;
-      background: #090d19;
-      color: #f5f7ff;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
+<style>
+:root {
+  --bg: #edf1fa;
+  --text: #20283a;
+  --muted: #78849b;
+  --card: rgba(255,255,255,.66);
+  --border: rgba(255,255,255,.8);
+  --shadow: 0 15px 45px rgba(48,65,110,.09);
+}
 
-    .container {
-      width: min(100%, 520px);
-      text-align: center;
-    }
+body.dark {
+  --bg: #101522;
+  --text: #f3f5ff;
+  --muted: #929db5;
+  --card: rgba(31,40,60,.72);
+  --border: rgba(255,255,255,.08);
+  --shadow: 0 15px 45px rgba(0,0,0,.2);
+}
 
-    .logo {
-      width: 76px;
-      height: 76px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 24px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #3978ff, #8955ed);
-      font-size: 34px;
-      font-weight: 800;
-      box-shadow: 0 12px 50px #3978ff35;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    h1 {
-      font-size: 42px;
-      letter-spacing: -2px;
-      margin-bottom: 12px;
-    }
+body {
+  min-height: 100vh;
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .35s, color .35s;
+  overflow-x: hidden;
+}
 
-    h1 span {
-      color: #7297ff;
-    }
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 
-    p {
-      color: #8995ad;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
+.blob {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .30;
+}
 
-    .status {
-      padding: 18px;
-      background: #141d30;
-      border: 1px solid #263653;
-      border-radius: 16px;
-      color: #a8c0ff;
-      font-size: 14px;
-    }
+.blob.one {
+  background: #8eacff;
+  top: -220px;
+  left: -130px;
+}
 
-    .status span {
-      color: #54d6a0;
-      margin-right: 8px;
-    }
-  </style>
+.blob.two {
+  background: #c4a0ff;
+  right: -200px;
+  top: 100px;
+}
+
+.blob.three {
+  background: #80d8ec;
+  bottom: -300px;
+  left: 30%;
+}
+
+.dark .blob { opacity: .16; }
+
+header {
+  max-width: 1440px;
+  margin: auto;
+  padding: 25px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.8px;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  background: linear-gradient(135deg,#4388ff,#9464ed);
+  box-shadow: 0 7px 22px #6389ef50;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  transition: .25s;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg,#547fff,#9d65df);
+}
+
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 65px 6% 80px;
+}
+
+.welcome {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  color: #788ee8;
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+h1 {
+  font-size: clamp(36px,5vw,57px);
+  letter-spacing: -2.5px;
+  font-weight: 750;
+  margin-bottom: 13px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.section-title {
+  font-size: 20px;
+  letter-spacing: -.5px;
+  margin-bottom: 23px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 22px;
+  margin-bottom: 65px;
+}
+
+.app {
+  min-height: 195px;
+  padding: 24px;
+  border-radius: 29px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(25px);
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+  cursor: pointer;
+}
+
+.app:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 23px 55px rgba(70,90,150,.17);
+}
+
+.app-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  margin-bottom: 24px;
+  color: white;
+  box-shadow: inset 0 1px 2px #ffffff50,
+    0 8px 18px rgba(0,0,0,.10);
+}
+
+.blue { background: linear-gradient(145deg,#65a6ff,#3470ed); }
+.purple { background: linear-gradient(145deg,#bb91ff,#8051dc); }
+.pink { background: linear-gradient(145deg,#ff9ec8,#e45d9d); }
+.teal { background: linear-gradient(145deg,#6de1dc,#35a9ba); }
+.orange { background: linear-gradient(145deg,#ffbd80,#ed8645); }
+.indigo { background: linear-gradient(145deg,#8c9fff,#5b68d9); }
+
+.app h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.app p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--card);
+  backdrop-filter: blur(25px);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+  padding: 28px;
+  min-height: 175px;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 22px 10px;
+  font-size: 14px;
+}
+
+.empty-icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 20px;
+  font-size: 12px;
+}
+
+@media(max-width:850px) {
+  .apps { grid-template-columns: repeat(2,1fr); }
+  .bottom-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:480px) {
+  header { padding: 18px 5%; }
+  main { padding: 48px 5%; }
+  .logo { font-size: 19px; }
+  .apps { gap: 13px; }
+  .app { padding: 18px; min-height: 170px; }
+  .app-icon { width: 55px; height: 55px; }
+  .welcome { margin-bottom: 35px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <div class="logo">H</div>
-    <h1>Home<span>Space</span></h1>
-    <p>
-      Your private cloud workspace.<br>
-      Everything you need, all in one place.
+
+<div class="background">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">H</div>
+    HomeSpace
+  </div>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle">
+      ☾ Dark mode
+    </button>
+    <div class="profile">U</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <div class="eyebrow">YOUR PRIVATE CLOUD</div>
+    <h1>Your space. Your world.</h1>
+    <p class="subtitle">
+      Everything important, together in one place.
     </p>
-    <div class="status">
-      <span>●</span>
-      HomeSpace is being initialized.
+  </section>
+
+  <section>
+    <h2 class="section-title">Your applications</h2>
+
+    <div class="apps">
+
+      <div class="app">
+        <div class="app-icon blue">▣</div>
+        <h3>Drive</h3>
+        <p>Your files and folders</p>
+      </div>
+
+      <div class="app">
+        <div class="app-icon purple">✿</div>
+        <h3>Photos</h3>
+        <p>Your memories in one place</p>
+      </div>
+
+      <div class="app">
+        <div class="app-icon pink">▤</div>
+        <h3>Documents</h3>
+        <p>Create and edit documents</p>
+      </div>
+
+      <div class="app">
+        <div class="app-icon teal">♧</div>
+        <h3>Shared</h3>
+        <p>Files shared with you</p>
+      </div>
+
     </div>
-  </main>
+  </section>
+
+  <section class="bottom-grid">
+
+    <div class="panel">
+      <h2>Recent files</h2>
+      <div class="empty">
+        <div class="empty-icon">☁</div>
+        Your recent files will appear here.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Your cloud</h2>
+      <div class="empty">
+        <div class="empty-icon">✧</div>
+        Your cloud space is waiting for you.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  HomeSpace © 2026 · Your private cloud workspace
+</footer>
+
+<script>
+const toggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
+  toggle.textContent =
+    theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content",
+      theme === "dark" ? "#101522" : "#edf1fa");
+
+  localStorage.setItem("homespace-theme", theme);
+}
+
+setTheme(localStorage.getItem("homespace-theme") || "light");
+
+toggle.addEventListener("click", () => {
+  setTheme(document.body.classList.contains("dark")
+    ? "light" : "dark");
+});
+</script>
+
 </body>
 </html>
